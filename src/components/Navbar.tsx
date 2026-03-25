@@ -2,55 +2,52 @@ import { useEffect } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
-import { ScrollSmoother } from "gsap-trial/ScrollSmoother";
 import "./styles/Navbar.css";
+import { profile } from "../data/portfolioData";
 
-gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
-export let smoother: ScrollSmoother;
+gsap.registerPlugin(ScrollTrigger);
+export let smoother: { paused?: (state: boolean) => void } | null = null;
 
 const Navbar = () => {
   useEffect(() => {
-    smoother = ScrollSmoother.create({
-      wrapper: "#smooth-wrapper",
-      content: "#smooth-content",
-      smooth: 1.7,
-      speed: 1.7,
-      effects: true,
-      autoResize: true,
-      ignoreMobileResize: true,
-    });
+    const links = document.querySelectorAll(".header ul a");
+    const handleNavClick = (e: Event) => {
+      const element = e.currentTarget as HTMLAnchorElement;
+      const section = element.getAttribute("data-href");
 
-    smoother.scrollTop(0);
-    smoother.paused(true);
+      if (!section) {
+        return;
+      }
 
-    let links = document.querySelectorAll(".header ul a");
-    links.forEach((elem) => {
-      let element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
-        if (window.innerWidth > 1024) {
-          e.preventDefault();
-          let elem = e.currentTarget as HTMLAnchorElement;
-          let section = elem.getAttribute("data-href");
-          smoother.scrollTo(section, true, "top top");
-        }
+      e.preventDefault();
+      document.querySelector(section)?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
       });
+    };
+
+    links.forEach((elem) => {
+      elem.addEventListener("click", handleNavClick);
     });
-    window.addEventListener("resize", () => {
-      ScrollSmoother.refresh(true);
-    });
+
+    return () => {
+      links.forEach((elem) => {
+        elem.removeEventListener("click", handleNavClick);
+      });
+    };
   }, []);
   return (
     <>
       <div className="header">
         <a href="/#" className="navbar-title" data-cursor="disable">
-          Logo
+          SHAD
         </a>
         <a
-          href="mailto:example@mail.com"
+          href={`mailto:${profile.email}`}
           className="navbar-connect"
           data-cursor="disable"
         >
-          example@mail.com
+          {profile.email}
         </a>
         <ul>
           <li>

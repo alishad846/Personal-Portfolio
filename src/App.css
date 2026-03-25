@@ -9,6 +9,51 @@
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
 }
+.scroll-reveal {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1s ease;
+  will-change: opacity, transform, filter;
+}
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+.content-layer {
+  position: relative;
+  z-index: 20;
+}
+.content-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.layout-section {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+.layout-about {
+  margin-top: 0;
+}
+.layout-whatido {
+  margin-top: 0;
+}
+.layout-career {
+  margin-top: 0;
+}
+.layout-work {
+  margin-top: 0;
+}
+.layout-techstack {
+  margin-top: 0;
+}
+.layout-contact {
+  margin-top: 0;
+}
 @media only screen and (max-width: 1600px) {
   .section-container {
     width: 1200px;

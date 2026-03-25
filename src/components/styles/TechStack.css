@@ -1,0 +1,145 @@
+.techstack {
+  width: 100%;
+  max-width: 1400px;
+  margin: 90px auto 80px;
+  padding: 0 32px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 20;
+}
+
+.techstack-shell {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 36px 0 0;
+}
+
+.techstack-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.techstack-heading p {
+  margin: 0 0 12px;
+  color: #9389a1;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.techstack-heading h2 {
+  margin: 0;
+  font-size: clamp(42px, 6vw, 82px);
+  font-weight: 500;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.techstack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.techstack-card {
+  min-height: 150px;
+  padding: 24px 22px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(180deg, rgba(194, 164, 255, 0.12), rgba(255, 255, 255, 0.03)),
+    rgba(14, 11, 18, 0.94);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 16px 40px rgba(0, 0, 0, 0.24);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.techstack-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  border-color: rgba(194, 164, 255, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 44px rgba(96, 61, 156, 0.26);
+}
+
+.techstack-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.techstack-copy h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #f3edf8;
+}
+
+.techstack-summary {
+  margin: 0;
+  color: #a79db5;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media only screen and (max-width: 1400px) {
+  .techstack-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media only screen and (max-width: 1024px) {
+  .techstack {
+    margin: 70px auto 60px;
+    padding: 0 24px;
+  }
+
+  .techstack-shell {
+    padding-top: 20px;
+  }
+
+  .techstack-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media only screen and (max-width: 720px) {
+  .techstack {
+    padding: 0 16px;
+  }
+
+  .techstack-heading {
+    margin-bottom: 28px;
+  }
+
+  .techstack-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .techstack-card {
+    min-height: 148px;
+    padding: 20px 18px;
+    border-radius: 22px;
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  .techstack-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .techstack-card {
+    min-height: 140px;
+  }
+}

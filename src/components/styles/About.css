@@ -28,6 +28,17 @@
   font-weight: 600;
   line-height: 36px;
   letter-spacing: 1px;
+  margin: 0;
+}
+.about-lead {
+  margin-bottom: 26px !important;
+}
+.about-copy {
+  font-size: 18px !important;
+  line-height: 1.8 !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.3px !important;
+  color: #d2cadc;
 }
 
 @media only screen and (min-width: 600px) {
@@ -62,10 +73,18 @@
     font-size: 1.9vw;
     line-height: 2.3vw;
   }
+  .about-copy {
+    font-size: 1.05vw !important;
+    line-height: 1.7vw !important;
+  }
 }
 @media only screen and (min-width: 1950px) {
   .about-me p {
     font-size: 2.5rem;
     line-height: 2.7rem;
+  }
+  .about-copy {
+    font-size: 1.2rem !important;
+    line-height: 2rem !important;
   }
 }

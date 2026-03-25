@@ -1,73 +1,104 @@
-import "./styles/Work.css";
+import { useEffect, useMemo, useState } from "react";
+import { MdArrowBack, MdArrowForward } from "react-icons/md";
 import WorkImage from "./WorkImage";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(useGSAP);
+import "./styles/Work.css";
+import { projects } from "../data/portfolioData";
 
 const Work = () => {
-  useGSAP(() => {
-  let translateX: number = 0;
+  const [pageIndex, setPageIndex] = useState(0);
+  const [cardsPerPage, setCardsPerPage] = useState(3);
 
-  function setTranslateX() {
-    const box = document.getElementsByClassName("work-box");
-    const rectLeft = document
-      .querySelector(".work-container")!
-      .getBoundingClientRect().left;
-    const rect = box[0].getBoundingClientRect();
-    const parentWidth = box[0].parentElement!.getBoundingClientRect().width;
-    let padding: number =
-      parseInt(window.getComputedStyle(box[0]).padding) / 2;
-    translateX = rect.width * box.length - (rectLeft + parentWidth) + padding;
-  }
+  useEffect(() => {
+    const updateCardsPerPage = () => {
+      if (window.innerWidth <= 720) {
+        setCardsPerPage(1);
+        return;
+      }
 
-  setTranslateX();
+      if (window.innerWidth <= 1100) {
+        setCardsPerPage(2);
+        return;
+      }
 
-  let timeline = gsap.timeline({
-    scrollTrigger: {
-      trigger: ".work-section",
-      start: "top top",
-      end: `+=${translateX}`, // Use actual scroll width
-      scrub: true,
-      pin: true,
-      id: "work",
-    },
-  });
+      setCardsPerPage(3);
+    };
 
-  timeline.to(".work-flex", {
-    x: -translateX,
-    ease: "none",
-  });
+    updateCardsPerPage();
+    window.addEventListener("resize", updateCardsPerPage);
 
-  // Clean up (optional, good practice)
-  return () => {
-    timeline.kill();
-    ScrollTrigger.getById("work")?.kill();
-  };
-}, []);
+    return () => {
+      window.removeEventListener("resize", updateCardsPerPage);
+    };
+  }, []);
+
+  const pages = useMemo(() => {
+    const grouped = [];
+
+    for (let index = 0; index < projects.length; index += cardsPerPage) {
+      grouped.push(projects.slice(index, index + cardsPerPage));
+    }
+
+    return grouped;
+  }, [cardsPerPage]);
+
+  useEffect(() => {
+    setPageIndex((current) => Math.min(current, Math.max(0, pages.length - 1)));
+  }, [pages.length]);
+
+  const currentProjects = pages[pageIndex] ?? [];
+
   return (
     <div className="work-section" id="work">
       <div className="work-container section-container">
-        <h2>
-          My <span>Work</span>
-        </h2>
+        <div className="work-header">
+          <h2>
+            My <span>Work</span>
+          </h2>
+          <div className="work-nav">
+            <button
+              type="button"
+              className="work-nav-button"
+              onClick={() => setPageIndex((current) => Math.max(0, current - 1))}
+              disabled={pageIndex === 0}
+              aria-label="Previous projects"
+            >
+              <MdArrowBack />
+            </button>
+            <button
+              type="button"
+              className="work-nav-button"
+              onClick={() =>
+                setPageIndex((current) => Math.min(pages.length - 1, current + 1))
+              }
+              disabled={pageIndex === pages.length - 1}
+              aria-label="Next projects"
+            >
+              <MdArrowForward />
+            </button>
+          </div>
+        </div>
         <div className="work-flex">
-          {[...Array(6)].map((_value, index) => (
-            <div className="work-box" key={index}>
+          {currentProjects.map((project, index) => (
+            <div className="work-box" key={project.name}>
               <div className="work-info">
                 <div className="work-title">
-                  <h3>0{index + 1}</h3>
+                  <h3>{String(pageIndex * cardsPerPage + index + 1).padStart(2, "0")}</h3>
 
                   <div>
-                    <h4>Project Name</h4>
-                    <p>Category</p>
+                    <h4>{project.name}</h4>
+                    <p>{project.category}</p>
                   </div>
                 </div>
                 <h4>Tools and features</h4>
-                <p>Javascript, TypeScript, React, Threejs</p>
+                <p>{project.stack}</p>
+                <p className="work-summary">{project.description}</p>
               </div>
-              <WorkImage image="/images/placeholder.webp" alt="" />
+              <WorkImage
+                image={project.image}
+                video={project.video}
+                alt={project.name}
+                link={project.link}
+              />
             </div>
           ))}
         </div>

@@ -1,15 +1,13 @@
 import "./styles/About.css";
+import { profile } from "../data/portfolioData";
 
 const About = () => {
   return (
-    <div className="about-section" id="about">
+    <div className="about-section scroll-reveal" id="about">
       <div className="about-me">
         <h3 className="title">About Me</h3>
-        <p className="para">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic quis
-          dolores numquam iusto Ratione earum ducimus autem id iure pariatur
-          dolorum quae maiores.
-        </p>
+        <p className="para about-lead">{profile.shortBio}</p>
+        <p className="about-copy">{profile.about}</p>
       </div>
     </div>
   );
